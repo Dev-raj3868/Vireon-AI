@@ -1,54 +1,62 @@
 
-# Vireon AI — Full Production SaaS Platform
 
-## Phase 1: Foundation & Brand Setup
-- Copy the uploaded logo to `src/assets/` and use it across the app
-- Set up the design system: blue/black brand colors matching the logo, glass effects, premium typography, smooth animations
-- Configure dark/light mode with light as default
-- Create reusable layout components (Navbar, Footer, animated section wrappers)
+# Phase 3: Backend & Auth Setup
 
-## Phase 2: Public Website Pages
-- **Home (/)** — Hero with animated headline "Predict Your Content Before You Post", CTA buttons, feature highlights (Viral Score AI, Revenue Simulator, Competitor Gap Finder, Thumbnail CTR Predictor, Script Optimizer), animated mock virality gauge demo, pricing cards (Free/Pro/Agency), FAQ accordion, footer with social links
-- **Features (/features)** — Detailed breakdown of each AI module with visuals
-- **Pricing (/pricing)** — Full pricing comparison table with feature matrix
-- **Demo (/demo)** — Interactive demo showing mock predictions with animated gauges and charts
-- **Blog (/blog)** — Blog listing page with sample posts
-- **About (/about)** — Company story, mission, team section
-- **Contact (/contact)** — Contact form with validation
+## Overview
+Enable Lovable Cloud (Supabase) and set up authentication, database tables, and RLS policies for Vireon AI.
 
-## Phase 3: Backend & Auth (Supabase)
-- Enable Lovable Cloud / Supabase
-- Set up email/password and Google OAuth authentication
-- Create Login (/login) and Signup (/signup) pages
-- Create profiles table with user metadata
-- Create user usage tracking table (predictions per day for free tier limits)
-- Set up RLS policies and secure dashboard routing
-- Create user_roles table for subscription-based access control
+## Step 1: Enable Lovable Cloud
+- Enable Lovable Cloud to get a Supabase backend with PostgreSQL, auth, and edge functions.
 
-## Phase 4: Dashboard Shell
-- Platform selection screen (YouTube, Instagram, TikTok, LinkedIn, X) shown after first login
-- Sidebar navigation: Overview, Viral Predictor, Revenue Simulator, Topic Explorer, Competitor Gap, Thumbnail AI, Script Optimizer, Analytics, Settings, Billing
-- Responsive dashboard layout with collapsible sidebar
-- Overview page with usage stats and quick-action cards
+## Step 2: Database Schema (Migrations)
 
-## Phase 5: AI-Powered Feature Modules (via Lovable AI)
-- **Viral Predictor** — Form inputs (title, description, thumbnail, country, platform) → Edge function calls Lovable AI → Returns virality score with animated gauge, 48-hour projection, engagement estimates, risk factors, improvement tips
-- **Revenue Simulator** — Inputs (predicted views, niche, country distribution, platform) → AI-generated revenue projections (best/average/worst case) with interactive Recharts graphs and sponsor potential
-- **Topic Explorer** — Trending topics by niche, rising keywords, competition scores, seasonal tags; filterable by platform and country
-- **Competitor Gap Analyzer** — Input competitor handle → AI analysis of overused/missed topics, opportunity heatmap, weak content analysis with comparison charts
-- **Thumbnail AI** — Image upload → AI returns predicted CTR%, emotion detection, eye focus analysis, color contrast score, improvement suggestions
-- **Script Optimizer** — Paste script text → AI returns hook strength score, retention drop risk, emotional impact score, sponsor placement suggestions, optimization tips
+**profiles table** — stores user metadata:
+- `id` (uuid, FK to auth.users, PK)
+- `full_name` (text)
+- `avatar_url` (text)
+- `selected_platform` (text, nullable — YouTube/Instagram/TikTok/LinkedIn/X)
+- `created_at`, `updated_at` (timestamps)
 
-## Phase 6: Stripe Payments & Billing
-- Enable Stripe integration
-- Create 3 subscription products: Free, Pro ($29/mo), Agency ($99/mo)
-- Billing page in dashboard with current plan, usage, and upgrade/downgrade options
-- Enforce free tier limits (3 predictions/day) with usage tracking
-- Unlock all modules for Pro/Agency users
+**user_roles table** — subscription-based access control (separate from profiles per security rules):
+- `id` (uuid, PK)
+- `user_id` (uuid, FK to auth.users, cascade delete)
+- `role` (app_role enum: 'free', 'pro', 'agency')
+- Unique constraint on (user_id, role)
 
-## Phase 7: Polish & Responsiveness
-- Premium micro-interactions, glass morphism effects, smooth page transitions
-- Fully responsive: desktop-optimized, tablet-friendly, mobile dashboard view
-- Loading states, skeleton screens, error boundaries
-- SEO meta tags on all public pages
-- Brand tagline "Know Your Income Before You Upload" displayed throughout
+**user_usage table** — tracks daily prediction limits:
+- `id` (uuid, PK)
+- `user_id` (uuid, FK to auth.users, cascade delete, not null)
+- `date` (date, default today)
+- `prediction_count` (integer, default 0)
+- Unique constraint on (user_id, date)
+
+**Trigger**: Auto-create profile + default 'free' role on signup.
+
+**Security definer function**: `has_role(uuid, app_role)` for RLS without recursion.
+
+## Step 3: RLS Policies
+- **profiles**: Users can read/update their own profile only
+- **user_roles**: Users can read their own roles; admins can manage all (via `has_role`)
+- **user_usage**: Users can read/update their own usage; insert own rows
+
+## Step 4: Auth Integration (Frontend)
+- Create `src/integrations/supabase/client.ts` with Supabase client
+- Create `src/contexts/AuthContext.tsx` with `onAuthStateChange` listener + `getSession`
+- Wrap app in `AuthProvider`
+- Update **Login** page: wire up email/password `signInWithPassword` + Google OAuth button
+- Update **Signup** page: wire up `signUp` with email/password + Google OAuth
+- Create **ResetPassword** page at `/reset-password`
+- Create `ProtectedRoute` component that redirects to `/login` if not authenticated
+- Add `/dashboard` route placeholder (protected)
+
+## Step 5: Auth UI Updates
+- Remove `disabled` from Login/Signup buttons
+- Add form state management with loading/error states
+- Add toast notifications for auth events
+- Update Navbar to show user avatar + logout when authenticated
+
+## Technical Notes
+- Google OAuth requires the user to configure Google Cloud Console credentials and add them in Supabase dashboard — we'll add instructions in the UI
+- The `selected_platform` field on profiles will be used in Phase 4 for the platform selection screen
+- Role enum uses 'free'/'pro'/'agency' to map directly to subscription tiers
+
