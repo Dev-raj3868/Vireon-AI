@@ -17,7 +17,15 @@ import Signup from "./pages/Signup";
 import ResetPassword from "./pages/ResetPassword";
 import DashboardLayout from "./components/DashboardLayout";
 import Overview from "./pages/dashboard/Overview";
-import PlaceholderPage from "./pages/dashboard/PlaceholderPage";
+import ViralPredictor from "./pages/dashboard/ViralPredictor";
+import RevenueSimulator from "./pages/dashboard/RevenueSimulator";
+import TopicExplorer from "./pages/dashboard/TopicExplorer";
+import CompetitorGap from "./pages/dashboard/CompetitorGap";
+import ThumbnailAI from "./pages/dashboard/ThumbnailAI";
+import ScriptOptimizer from "./pages/dashboard/ScriptOptimizer";
+import Analytics from "./pages/dashboard/Analytics";
+import Settings from "./pages/dashboard/Settings";
+import Billing from "./pages/dashboard/Billing";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -45,15 +53,15 @@ const App = () => (
               element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}
             >
               <Route index element={<Overview />} />
-              <Route path="viral-predictor" element={<PlaceholderPage title="Viral Predictor" description="Predict the virality potential of your content before publishing. Paste your title, thumbnail, and description to get an AI-powered score." />} />
-              <Route path="revenue-simulator" element={<PlaceholderPage title="Revenue Simulator" description="Estimate your potential earnings based on views, engagement, and monetization strategies." />} />
-              <Route path="topic-explorer" element={<PlaceholderPage title="Topic Explorer" description="Discover trending topics and content ideas in your niche using AI-powered analysis." />} />
-              <Route path="competitor-gap" element={<PlaceholderPage title="Competitor Gap" description="Analyze what your competitors are doing and find content gaps you can exploit." />} />
-              <Route path="thumbnail-ai" element={<PlaceholderPage title="Thumbnail AI" description="Generate and test thumbnail variations to maximize click-through rates." />} />
-              <Route path="script-optimizer" element={<PlaceholderPage title="Script Optimizer" description="Optimize your video scripts for engagement, retention, and virality." />} />
-              <Route path="analytics" element={<PlaceholderPage title="Analytics" description="Track your content performance across platforms with detailed analytics." />} />
-              <Route path="settings" element={<PlaceholderPage title="Settings" description="Manage your account settings, platform connections, and preferences." />} />
-              <Route path="billing" element={<PlaceholderPage title="Billing" description="Manage your subscription, view invoices, and update payment methods." />} />
+              <Route path="viral-predictor" element={<ViralPredictor />} />
+              <Route path="revenue-simulator" element={<RevenueSimulator />} />
+              <Route path="topic-explorer" element={<TopicExplorer />} />
+              <Route path="competitor-gap" element={<CompetitorGap />} />
+              <Route path="thumbnail-ai" element={<ThumbnailAI />} />
+              <Route path="script-optimizer" element={<ScriptOptimizer />} />
+              <Route path="analytics" element={<Analytics />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="billing" element={<Billing />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>

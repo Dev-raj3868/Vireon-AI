@@ -61,7 +61,7 @@ export function AppSidebar() {
       <SidebarContent>
         {/* Logo */}
         <div className="flex items-center gap-2 px-4 py-4">
-          <img src={logo} alt="Vireon AI" className="h-7 w-auto" />
+          <img src={logo} alt="Vireon AI" className="h-9 w-auto" />
           {!collapsed && (
             <span className="font-display text-sm font-semibold text-sidebar-foreground">
               Vireon AI

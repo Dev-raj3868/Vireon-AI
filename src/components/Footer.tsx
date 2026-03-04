@@ -24,7 +24,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <img src={logo} alt="Vireon AI" className="h-8 w-auto" />
+            <img src={logo} alt="Vireon AI" className="h-10 w-auto" />
             <p className="text-sm text-muted-foreground max-w-xs">
               Know Your Income Before You Upload. AI-powered predictions for content creators.
             </p>
