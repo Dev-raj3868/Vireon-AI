@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DollarSign, TrendingUp, Loader2 } from "lucide-react";
+import { IndianRupee, TrendingUp, Loader2 } from "lucide-react";
 import { useAITool } from "@/hooks/useAITool";
 
 interface RevenueResult {
@@ -28,7 +28,7 @@ export default function RevenueSimulator() {
     run({ platform, niche, estimated_views: views, engagement_rate: engagement });
   };
 
-  const formatCurrency = (n: number) => `$${n.toLocaleString()}`;
+  const formatCurrency = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
   const revenueRows = data ? [
     { label: "Ad Revenue", ...data.ad_revenue },
@@ -76,7 +76,7 @@ export default function RevenueSimulator() {
               <Input placeholder="e.g. 5.5" value={engagement} onChange={(e) => setEngagement(e.target.value)} />
             </div>
             <Button className="w-full gradient-primary" onClick={handleSimulate} disabled={loading || !views}>
-              {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Simulating...</> : <><DollarSign className="h-4 w-4 mr-2" />Simulate Revenue</>}
+              {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Simulating...</> : <><IndianRupee className="h-4 w-4 mr-2" />Simulate Revenue</>}
             </Button>
           </CardContent>
         </Card>
@@ -85,19 +85,19 @@ export default function RevenueSimulator() {
           {data ? (
             <>
               <div className="grid sm:grid-cols-3 gap-4">
-                <Card className="text-center">
+                <Card className="text-center hover:shadow-glow-sm transition-all duration-300">
                   <CardContent className="pt-6">
                     <p className="text-sm text-muted-foreground">Conservative</p>
                     <p className="text-2xl font-bold font-display text-muted-foreground">{formatCurrency(data.total_estimated.low)}</p>
                   </CardContent>
                 </Card>
-                <Card className="text-center border-primary/20">
+                <Card className="text-center border-primary/20 hover:shadow-glow-sm transition-all duration-300">
                   <CardContent className="pt-6">
                     <p className="text-sm text-primary font-medium">Expected</p>
                     <p className="text-3xl font-bold font-display text-primary">{formatCurrency(data.total_estimated.mid)}</p>
                   </CardContent>
                 </Card>
-                <Card className="text-center">
+                <Card className="text-center hover:shadow-glow-sm transition-all duration-300">
                   <CardContent className="pt-6">
                     <p className="text-sm text-muted-foreground">Optimistic</p>
                     <p className="text-2xl font-bold font-display text-emerald-600">{formatCurrency(data.total_estimated.high)}</p>
@@ -132,7 +132,7 @@ export default function RevenueSimulator() {
                 <CardContent>
                   <ul className="space-y-2">
                     {data.monetization_tips.map((t, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm"><DollarSign className="h-4 w-4 text-primary mt-0.5 shrink-0" />{t}</li>
+                      <li key={i} className="flex items-start gap-2 text-sm"><IndianRupee className="h-4 w-4 text-primary mt-0.5 shrink-0" />{t}</li>
                     ))}
                   </ul>
                 </CardContent>
@@ -141,7 +141,7 @@ export default function RevenueSimulator() {
           ) : (
             <Card className="flex items-center justify-center min-h-[300px]">
               <div className="text-center text-muted-foreground">
-                <DollarSign className="h-12 w-12 mx-auto mb-3 opacity-20" />
+                <IndianRupee className="h-12 w-12 mx-auto mb-3 opacity-20" />
                 <p className="font-display font-semibold">No simulation yet</p>
                 <p className="text-sm">Enter parameters and simulate revenue</p>
               </div>

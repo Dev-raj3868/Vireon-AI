@@ -7,7 +7,7 @@ const corsHeaders = {
 
 const SYSTEM_PROMPTS: Record<string, string> = {
   "viral-predictor": `You are an expert content virality analyst. Analyze the given content (title, description, platform) and return a detailed virality prediction. You MUST use the predict_virality tool to return structured data.`,
-  "revenue-simulator": `You are a content monetization expert. Based on the given content details (platform, niche, estimated views, engagement rate), predict revenue across different monetization methods. You MUST use the predict_revenue tool.`,
+  "revenue-simulator": `You are a content monetization expert. Based on the given content details (platform, niche, estimated views, engagement rate), predict revenue in Indian Rupees (₹) across different monetization methods. You MUST use the predict_revenue tool.`,
   "topic-explorer": `You are a trending topic researcher. Given a niche and platform, suggest trending topics with competition level and search volume estimates. You MUST use the suggest_topics tool.`,
   "competitor-gap": `You are a competitive analysis expert. Given a niche and platform, identify content gaps and opportunities competitors are missing. You MUST use the analyze_gaps tool.`,
   "script-optimizer": `You are a video script optimization expert. Analyze the given script for hook strength, retention risk, pacing, and emotional impact. You MUST use the optimize_script tool.`,
@@ -44,7 +44,7 @@ const TOOLS: Record<string, any[]> = {
     type: "function",
     function: {
       name: "predict_revenue",
-      description: "Return revenue prediction data",
+      description: "Return revenue prediction data in Indian Rupees",
       parameters: {
         type: "object",
         properties: {
@@ -186,8 +186,8 @@ serve(async (req) => {
 
   try {
     const { tool, input } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY");
+    if (!OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not configured");
 
     const systemPrompt = SYSTEM_PROMPTS[tool];
     const tools = TOOLS[tool];
@@ -195,14 +195,14 @@ serve(async (req) => {
 
     const toolName = tools[0].function.name;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${OPENAI_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: "gpt-4o-mini",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: JSON.stringify(input) },
@@ -219,13 +219,13 @@ serve(async (req) => {
         });
       }
       if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "AI credits exhausted. Please add credits to continue." }), {
+        return new Response(JSON.stringify({ error: "API credits exhausted. Please add credits to continue." }), {
           status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
       const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
-      throw new Error("AI gateway error");
+      console.error("OpenAI API error:", response.status, t);
+      throw new Error("OpenAI API error");
     }
 
     const data = await response.json();
