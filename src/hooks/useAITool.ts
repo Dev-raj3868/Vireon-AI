@@ -16,6 +16,25 @@ export function useAITool<T = any>(toolName: string) {
       if (error) throw error;
       if (result?.error) throw new Error(result.error);
       setData(result as T);
+
+      // Save prediction to history
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const score = (result as any)?.virality_score ?? (result as any)?.overall_score ?? null;
+          await supabase.from("prediction_history").insert({
+            user_id: user.id,
+            tool_name: toolName,
+            input: input as any,
+            result: result as any,
+            score,
+            platform: input.platform || null,
+          });
+        }
+      } catch (saveErr) {
+        console.warn("Failed to save prediction history:", saveErr);
+      }
+
       return result as T;
     } catch (e: any) {
       toast({ title: "Analysis failed", description: e.message, variant: "destructive" });

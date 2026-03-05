@@ -34,8 +34,8 @@ export function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 glass border-b border-border/50"
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="Vireon AI" className="h-10 w-auto" />
+        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <img src={logo} alt="Vireon AI" className="h-12 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
@@ -44,7 +44,7 @@ export function Navbar() {
             <Link
               key={link.path}
               to={link.path}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+              className={`px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105 ${
                 location.pathname === link.path
                   ? "text-primary bg-accent"
                   : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
@@ -59,22 +59,22 @@ export function Navbar() {
           {user ? (
             <>
               <Link to="/dashboard">
-                <Button variant="ghost" size="sm" className="gap-2">
+                <Button variant="ghost" size="sm" className="gap-2 hover:scale-105 transition-transform">
                   <User className="h-4 w-4" />
                   {user.email?.split("@")[0]}
                 </Button>
               </Link>
-              <Button variant="outline" size="sm" onClick={handleSignOut}>
+              <Button variant="outline" size="sm" onClick={handleSignOut} className="hover:scale-105 transition-transform">
                 <LogOut className="h-4 w-4 mr-1" /> Log Out
               </Button>
             </>
           ) : (
             <>
               <Link to="/login">
-                <Button variant="ghost" size="sm">Log In</Button>
+                <Button variant="ghost" size="sm" className="hover:scale-105 transition-transform">Log In</Button>
               </Link>
               <Link to="/signup">
-                <Button size="sm" className="gradient-primary shadow-glow-sm">
+                <Button size="sm" className="gradient-primary shadow-glow-sm hover:scale-105 transition-transform">
                   Get Started Free
                 </Button>
               </Link>
@@ -84,7 +84,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden p-2 rounded-lg hover:bg-accent"
+          className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

@@ -22,9 +22,9 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <img src={logo} alt="Vireon AI" className="h-10 w-auto" />
+            <img src={logo} alt="Vireon AI" className="h-12 w-auto" />
             <p className="text-sm text-muted-foreground max-w-xs">
               Know Your Income Before You Upload. AI-powered predictions for content creators.
             </p>
@@ -33,7 +33,7 @@ export function Footer() {
                 <a
                   key={s}
                   href="#"
-                  className="h-9 w-9 rounded-lg bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="h-9 w-9 rounded-lg bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-110"
                 >
                   {s}
                 </a>
@@ -49,7 +49,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link
                       to={link.path}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:translate-x-1 inline-block"
                     >
                       {link.label}
                     </Link>

@@ -1,7 +1,7 @@
 import {
   LayoutDashboard,
   Flame,
-  DollarSign,
+  IndianRupee,
   Compass,
   Target,
   Image,
@@ -32,7 +32,7 @@ import logo from "@/assets/logo.png";
 const mainItems = [
   { title: "Overview", url: "/dashboard", icon: LayoutDashboard },
   { title: "Viral Predictor", url: "/dashboard/viral-predictor", icon: Flame },
-  { title: "Revenue Simulator", url: "/dashboard/revenue-simulator", icon: DollarSign },
+  { title: "Revenue Simulator", url: "/dashboard/revenue-simulator", icon: IndianRupee },
   { title: "Topic Explorer", url: "/dashboard/topic-explorer", icon: Compass },
   { title: "Competitor Gap", url: "/dashboard/competitor-gap", icon: Target },
   { title: "Thumbnail AI", url: "/dashboard/thumbnail-ai", icon: Image },
@@ -61,7 +61,7 @@ export function AppSidebar() {
       <SidebarContent>
         {/* Logo */}
         <div className="flex items-center gap-2 px-4 py-4">
-          <img src={logo} alt="Vireon AI" className="h-9 w-auto" />
+          <img src={logo} alt="Vireon AI" className="h-11 w-auto" />
           {!collapsed && (
             <span className="font-display text-sm font-semibold text-sidebar-foreground">
               Vireon AI
