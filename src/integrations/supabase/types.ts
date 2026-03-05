@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      prediction_history: {
+        Row: {
+          created_at: string
+          id: string
+          input: Json
+          platform: string | null
+          result: Json
+          score: number | null
+          tool_name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          input?: Json
+          platform?: string | null
+          result?: Json
+          score?: number | null
+          tool_name: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          input?: Json
+          platform?: string | null
+          result?: Json
+          score?: number | null
+          tool_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
