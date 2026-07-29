@@ -1,73 +1,315 @@
-# Welcome to your Lovable project
+# Vireon AI: Predict
 
-## Project info
+Build a full production-ready SaaS web application called “Vireon AI”. Vireon AI is a predictive AI platform for content creators that helps them forecast performance, income, and virality BEFORE publishing content. The platform must be modern, premium, and scalable. logo given above image
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+🎨 DESIGN REQUIREMENTS
 
-## How can I edit this code?
+Theme: light mode default
 
-There are several ways of editing your application.
+🌐PUBLIC WEBSITE STRUCTURE
 
-**Use Lovable**
+Create these pages:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Home (/)
 
-Changes made via Lovable will be committed automatically to this repo.
+Features (/features)
 
-**Use your preferred IDE**
+Pricing (/pricing)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Demo (/demo)
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Blog (/blog)
 
-Follow these steps:
+About (/about)
+
+Contact (/contact)
+
+Login (/login)
+
+Signup (/signup)
+
+🏠 LANDING PAGE SECTIONS
+
+Hero Section:
+Headline:
+“Predict Your Content Before You Post.”
+
+Subtext:
+AI-powered virality scoring and income forecasting for creators.
+
+CTA buttons:
+
+Try Prediction Free
+
+Watch Demo
+
+Feature Highlights:
+
+Viral Score AI
+
+Revenue Simulator
+
+Competitor Gap Finder
+
+Thumbnail CTR Predictor
+
+Script Optimizer
+
+Interactive Demo Preview:
+Show a mock virality score gauge with animated percentage.
+
+Pricing Section:
+Free, Pro, Agency plans.
+
+FAQ Section:
+Answer common creator concerns.
+
+Footer:
+Social links, policies, contact.
+
+🔐 AUTH SYSTEM
+
+Email/password authentication
+
+Google login
+
+Secure dashboard routing
+
+Subscription-based access control
+
+Free trial logic (3 predictions/day)
+
+🧠 DASHBOARD STRUCTURE (After Login)
+
+When user logs in:
+
+Step 1:
+Platform Selection Screen:
+
+YouTube
+
+Instagram
+
+TikTok
+
+LinkedIn
+
+X
+
+After selecting platform, dashboard loads platform-specific logic.
+
+📊 DASHBOARD SIDEBAR
+
+Overview
+
+Viral Predictor
+
+Revenue Simulator
+
+Topic Explorer
+
+Competitor Gap
+
+Thumbnail AI
+
+Script Optimizer
+
+Analytics
+
+Settings
+
+Billing
+
+🔥 FEATURE MODULES
+
+1. Viral Predictor
+
+Inputs:
+
+Title
+
+Description / Script
+
+Thumbnail upload
+
+Target country
+
+Platform
+
+Outputs:
+
+Virality Score (%)
+
+First 48-hour projection
+
+Engagement estimate
+
+Risk factors
+
+Improvement suggestions
+
+Display animated gauge meter.
+
+2. Revenue Simulator
+
+Inputs:
+
+Predicted views
+
+Niche category
+
+Country audience distribution
+
+Platform
+
+Outputs:
+
+Best Case Revenue
+
+Average Revenue
+
+Worst Case Revenue
+
+Sponsor potential %
+
+Show interactive revenue graph.
+
+3. Topic Explorer
+
+Show:
+
+Trending topics by niche
+
+Rising keywords
+
+Competition score
+
+Seasonal boost tags
+
+Allow filtering by platform and country.
+
+4. Competitor Gap Analyzer
+
+Input:
+
+Competitor channel/handle
+
+Output:
+
+Overused topics
+
+Missed topics
+
+Opportunity heatmap
+
+Weak performing content analysis
+
+Display comparison charts.
+
+5. Thumbnail AI
+
+Allow image upload.
+
+Outputs:
+
+Predicted CTR %
+
+Emotion detection
+
+Eye focus heatmap
+
+Color contrast score
+
+Suggested improvements
+
+Display visual overlay example.
+
+6. Script Optimizer
+
+Input:
+
+Full script text
+
+Outputs:
+
+Hook Strength Score
+
+Retention Drop Risk
+
+Emotional Impact Score
+
+Sponsor Placement Suggestion
+
+Optimization tips 💰 PRICING LOGIC
+
+Free:
+
+3 predictions per day
+
+Pro:
+
+Unlimited predictions
+
+All modules unlocked
+
+Agency:
+
+Multi-channel support
+
+Team access
+
+Add billing page UI.
+
+📱 RESPONSIVENESS
+
+Fully responsive:
+
+Desktop optimized
+
+Tablet friendly
+
+Mobile dashboard view
+
+⚡ PERFORMANCE
+
+Fast load time
+
+Clean component structure
+
+Scalable modular design
+
+🧬 BRAND POSITIONING
+
+Display brand tagline across site:
+“Know Your Income Before You Upload.”
+
+Tone:
+Confident.
+Data-driven.
+Premium.
+AI-first.
+
+“Enhance UI with premium SaaS animations, glass effects, micro-interactions, and smooth transitions. Make it visually comparable to top-tier AI startups.”
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://predict-content-ai.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ad5f9764-a88d-41ea-86df-d6cdf671c4cc).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
