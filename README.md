@@ -1,291 +1,55 @@
-# Vireon AI: Predict (https://vireonaipredict.netlify.app/)
+# Vireon AI
 
-Build a full production-ready SaaS web application called “Vireon AI”. Vireon AI is a predictive AI platform for content creators that helps them forecast performance, income, and virality BEFORE publishing content. The platform must be modern, premium, and scalable. logo given above image
+An AI-oriented web product with public and authenticated application layouts. Its component structure includes protected routes, dashboard navigation and a virality gauge, indicating a focus on evaluating content or campaign potential.
 
-🎨 DESIGN REQUIREMENTS
+## Project scope
 
-Theme: light mode default
+Public-facing pages and application dashboard; authenticated/protected routes; virality gauge visualization; shared navigation and layout components. Treat scores as product estimates rather than guaranteed performance predictions.
 
-🌐PUBLIC WEBSITE STRUCTURE
+## Technology
 
-Create these pages:
+React, TypeScript, Vite, Tailwind CSS, Radix UI and chart/visualization components.
 
-Home (/)
+## Getting started
 
-Features (/features)
+### Prerequisites
 
-Pricing (/pricing)
+- Node.js 20 or later and npm for the JavaScript/TypeScript application.
+- Git.
+- Any external services required by the source code (for example, Supabase) with credentials configured locally.
 
-Demo (/demo)
+### Installation
 
-Blog (/blog)
+```bash
+git clone https://github.com/Dev-raj3868/Vireon-AI.git
+cd Vireon-AI
+npm install
+```
 
-About (/about)
+Create a local `.env` file only when required by the application. Use variable names from the project's configuration/code or a safe example file; never commit real API keys, passwords, tokens or production credentials.
 
-Contact (/contact)
+### Run locally
 
-Login (/login)
+```bash
+npm run dev
+```
 
-Signup (/signup)
+For a production build, run `npm run build`. Use `npm run preview` or `npm run start` only when the corresponding script exists in `package.json`.
 
-🏠 LANDING PAGE SECTIONS
+## Configuration and security
 
-Hero Section:
-Headline:
-“Predict Your Content Before You Post.”
+- Keep secrets in local environment variables or your hosting provider's secret manager.
+- Do not use real patient, customer or financial data in an unapproved development environment.
+- Apply authentication, authorization, validation and backend row-level access policies before deployment.
 
-Subtext:
-AI-powered virality scoring and income forecasting for creators.
+## Project status
 
-CTA buttons:
+This repository documents the implementation currently present in the source tree. Feature availability, external integrations and production readiness depend on the active configuration and deployment.
 
-Try Prediction Free
+## License
 
-Watch Demo
+All rights are reserved. See [LICENSE](./LICENSE) for the project-specific usage restrictions.
 
-Feature Highlights:
+## Author
 
-Viral Score AI
-
-Revenue Simulator
-
-Competitor Gap Finder
-
-Thumbnail CTR Predictor
-
-Script Optimizer
-
-Interactive Demo Preview:
-Show a mock virality score gauge with animated percentage.
-
-Pricing Section:
-Free, Pro, Agency plans.
-
-FAQ Section:
-Answer common creator concerns.
-
-Footer:
-Social links, policies, contact.
-
-🔐 AUTH SYSTEM
-
-Email/password authentication
-
-Google login
-
-Secure dashboard routing
-
-Subscription-based access control
-
-Free trial logic (3 predictions/day)
-
-🧠 DASHBOARD STRUCTURE (After Login)
-
-When user logs in:
-
-Step 1:
-Platform Selection Screen:
-
-YouTube
-
-Instagram
-
-TikTok
-
-LinkedIn
-
-X
-
-After selecting platform, dashboard loads platform-specific logic.
-
-📊 DASHBOARD SIDEBAR
-
-Overview
-
-Viral Predictor
-
-Revenue Simulator
-
-Topic Explorer
-
-Competitor Gap
-
-Thumbnail AI
-
-Script Optimizer
-
-Analytics
-
-Settings
-
-Billing
-
-🔥 FEATURE MODULES
-
-1. Viral Predictor
-
-Inputs:
-
-Title
-
-Description / Script
-
-Thumbnail upload
-
-Target country
-
-Platform
-
-Outputs:
-
-Virality Score (%)
-
-First 48-hour projection
-
-Engagement estimate
-
-Risk factors
-
-Improvement suggestions
-
-Display animated gauge meter.
-
-2. Revenue Simulator
-
-Inputs:
-
-Predicted views
-
-Niche category
-
-Country audience distribution
-
-Platform
-
-Outputs:
-
-Best Case Revenue
-
-Average Revenue
-
-Worst Case Revenue
-
-Sponsor potential %
-
-Show interactive revenue graph.
-
-3. Topic Explorer
-
-Show:
-
-Trending topics by niche
-
-Rising keywords
-
-Competition score
-
-Seasonal boost tags
-
-Allow filtering by platform and country.
-
-4. Competitor Gap Analyzer
-
-Input:
-
-Competitor channel/handle
-
-Output:
-
-Overused topics
-
-Missed topics
-
-Opportunity heatmap
-
-Weak performing content analysis
-
-Display comparison charts.
-
-5. Thumbnail AI
-
-Allow image upload.
-
-Outputs:
-
-Predicted CTR %
-
-Emotion detection
-
-Eye focus heatmap
-
-Color contrast score
-
-Suggested improvements
-
-Display visual overlay example.
-
-6. Script Optimizer
-
-Input:
-
-Full script text
-
-Outputs:
-
-Hook Strength Score
-
-Retention Drop Risk
-
-Emotional Impact Score
-
-Sponsor Placement Suggestion
-
-Optimization tips 💰 PRICING LOGIC
-
-Free:
-
-3 predictions per day
-
-Pro:
-
-Unlimited predictions
-
-All modules unlocked
-
-Agency:
-
-Multi-channel support
-
-Team access
-
-Add billing page UI.
-
-📱 RESPONSIVENESS
-
-Fully responsive:
-
-Desktop optimized
-
-Tablet friendly
-
-Mobile dashboard view
-
-⚡ PERFORMANCE
-
-Fast load time
-
-Clean component structure
-
-Scalable modular design
-
-🧬 BRAND POSITIONING
-
-Display brand tagline across site:
-“Know Your Income Before You Upload.”
-
-Tone:
-Confident.
-Data-driven.
-Premium.
-AI-first.
-
+**Dev Raj** — [GitHub](https://github.com/Dev-raj3868)
